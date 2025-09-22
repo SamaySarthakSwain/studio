@@ -109,4 +109,10 @@ export const odishaPlaces: Place[] = [
     description: 'A national park and a tiger reserve in the Mayurbhanj district in the Indian state of Odisha.',
     position: { lat: 21.9333, lng: 86.4167 },
   },
+  {
+    id: 'place-6',
+    name: 'Berhampur',
+    description: 'A major city in Odisha, known as the \'Silk City\' for its silk sarees.',
+    position: { lat: 19.3159, lng: 84.7941 },
+  },
 ];
