@@ -12,18 +12,28 @@ function generateRandomArray(length: number, min: number, max: number): number[]
   return Array.from({ length }, () => parseFloat((Math.random() * (max - min) + min).toFixed(2)));
 }
 
+const initialSensorData = {
+  accelerometerData: [0, 0, 0],
+  gyroscopeData: [0, 0, 0],
+  speed: 0,
+  location: "Main St & 2nd Ave",
+};
+
 export default function AnomalyDetector() {
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
   const [result, setResult] = useState<AnomalyDetectionOutput | null>(null);
-  const [sensorData, setSensorData] = useState({
-    accelerometerData: generateRandomArray(3, -1, 1),
-    gyroscopeData: generateRandomArray(3, -5, 5),
-    speed: 0,
-    location: "Main St & 2nd Ave",
-  });
+  const [sensorData, setSensorData] = useState(initialSensorData);
 
   useEffect(() => {
+    // Set initial random data on mount (client-side only)
+    setSensorData({
+      accelerometerData: generateRandomArray(3, -1, 1),
+      gyroscopeData: generateRandomArray(3, -5, 5),
+      speed: Math.floor(Math.random() * 80),
+      location: "Main St & 2nd Ave",
+    });
+
     const interval = setInterval(() => {
       setSensorData({
         accelerometerData: generateRandomArray(3, -1.5, 1.5),
