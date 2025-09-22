@@ -16,3 +16,13 @@ export interface V2VAlert {
   distance: string; // e.g., "500m"
   details: string;
 }
+
+export interface Place {
+    id: string;
+    name: string;
+    description: string;
+    position: {
+        lat: number;
+        lng: number;
+    };
+}

@@ -1,4 +1,4 @@
-import type { Incident, V2VAlert } from './types';
+import type { Incident, V2VAlert, Place } from './types';
 
 function generateRandomArray(length: number, min: number, max: number): number[] {
   return Array.from({ length }, () => parseFloat((Math.random() * (max - min) + min).toFixed(2)));
@@ -75,5 +75,38 @@ export const mockV2VAlerts: V2VAlert[] = [
     type: 'Incident Ahead',
     distance: '800m',
     details: 'Vehicle stopped on shoulder. Emergency services on scene.',
+  },
+];
+
+export const odishaPlaces: Place[] = [
+  {
+    id: 'place-1',
+    name: 'Konark Sun Temple',
+    description: 'A 13th-century CE Sun temple at Konark about 35 kilometres northeast from Puri on the coastline of Odisha, India.',
+    position: { lat: 19.8876, lng: 86.0945 },
+  },
+  {
+    id: 'place-2',
+    name: 'Puri Jagannath Temple',
+    description: 'An important Hindu temple dedicated to Jagannath, a form of Vishnu, in Puri in the state of Odisha.',
+    position: { lat: 19.8049, lng: 85.8182 },
+  },
+  {
+    id: 'place-3',
+    name: 'Chilika Lake',
+    description: 'A brackish water lagoon, spread over the Puri, Khurda and Ganjam districts of Odisha state on the east coast of India.',
+    position: { lat: 19.7212, lng: 85.3497 },
+  },
+  {
+    id: 'place-4',
+    name: 'Bhubaneswar',
+    description: 'The capital and largest city of the Indian state of Odisha.',
+    position: { lat: 20.2961, lng: 85.8245 },
+  },
+    {
+    id: 'place-5',
+    name: 'Simlipal National Park',
+    description: 'A national park and a tiger reserve in the Mayurbhanj district in the Indian state of Odisha.',
+    position: { lat: 21.9333, lng: 86.4167 },
   },
 ];
