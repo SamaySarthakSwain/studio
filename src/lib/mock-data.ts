@@ -8,7 +8,7 @@ export const mockIncidents: Incident[] = [
   {
     id: 'inc-001',
     timestamp: '2024-07-29T14:30:15Z',
-    location: 'Oak St & Maple Ave',
+    location: 'Bhubaneswar',
     type: 'Sudden Stop',
     speed: 45,
     accelerometerData: generateRandomArray(3, -2, 2),
@@ -18,7 +18,7 @@ export const mockIncidents: Incident[] = [
   {
     id: 'inc-002',
     timestamp: '2024-07-28T09:15:00Z',
-    location: 'Highway 101, Exit 4B',
+    location: 'Puri',
     type: 'Impact',
     speed: 90,
     accelerometerData: generateRandomArray(3, -5, 5),
@@ -28,7 +28,7 @@ export const mockIncidents: Incident[] = [
   {
     id: 'inc-003',
     timestamp: '2024-07-27T18:45:22Z',
-    location: 'Pine St',
+    location: 'Konark',
     type: 'Near Miss',
     speed: 30,
     accelerometerData: generateRandomArray(3, -1.5, 1.5),
@@ -38,7 +38,7 @@ export const mockIncidents: Incident[] = [
     {
     id: 'inc-004',
     timestamp: '2024-07-26T11:05:40Z',
-    location: 'Elm St & 4th Ave',
+    location: 'Berhampur',
     type: 'Sudden Stop',
     speed: 50,
     accelerometerData: generateRandomArray(3, -2.5, 2.5),
@@ -112,7 +112,7 @@ export const odishaPlaces: Place[] = [
   {
     id: 'place-6',
     name: 'Berhampur',
-    description: 'A major city in Odisha, known as the \'Silk City\' for its silk sarees.',
+    description: 'Berhampur is a major city on the eastern coastline of Odisha, also known as the Silk City for its silk sarees.',
     position: { lat: 19.3159, lng: 84.7941 },
   },
 ];
