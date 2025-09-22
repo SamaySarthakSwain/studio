@@ -26,6 +26,7 @@ export default function AnomalyDetector() {
   const [result, setResult] = useState<AnomalyDetectionOutput | null>(null);
   const [sensorData, setSensorData] = useState(initialSensorData);
   const [isClient, setIsClient] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     setIsClient(true);
@@ -43,6 +44,7 @@ export default function AnomalyDetector() {
             location: randomPlace.name,
         });
         setResult(null);
+        setIsLoading(false);
     }
     
     updateSensorData();
@@ -83,20 +85,20 @@ export default function AnomalyDetector() {
       <CardContent className="space-y-4 flex-grow">
         <div>
           <h4 className="font-semibold mb-2">Live Sensor Data</h4>
-          {isClient ? (
+          {isLoading ? (
+             <div className="p-4 bg-muted/50 rounded-lg text-sm font-mono space-y-2 text-muted-foreground">
+                <p>Speed: <span className="text-foreground font-semibold">Loading...</span></p>
+                <p>Accelerometer: <span className="text-foreground font-semibold">[Loading...]</span></p>
+                <p>Gyroscope: <span className="text-foreground font-semibold">[Loading...]</span></p>
+                <p>Location: <span className="text-foreground font-semibold">Loading...</span></p>
+             </div>
+          ) : (
             <div className="p-4 bg-muted/50 rounded-lg text-sm font-mono space-y-2 text-muted-foreground">
               <p>Speed: <span className="text-foreground font-semibold">{sensorData.speed.toFixed(0)} km/h</span></p>
               <p>Accelerometer: <span className="text-foreground font-semibold">[{sensorData.accelerometerData.join(', ')}]</span></p>
               <p>Gyroscope: <span className="text-foreground font-semibold">[{sensorData.gyroscopeData.join(', ')}]</span></p>
               <p>Location: <span className="text-foreground font-semibold">{sensorData.location}</span></p>
             </div>
-          ) : (
-             <div className="p-4 bg-muted/50 rounded-lg text-sm font-mono space-y-2 text-muted-foreground">
-                <p>Speed: <span className="text-foreground font-semibold">...</span></p>
-                <p>Accelerometer: <span className="text-foreground font-semibold">[...]</span></p>
-                <p>Gyroscope: <span className="text-foreground font-semibold">[...]</span></p>
-                <p>Location: <span className="text-foreground font-semibold">...</span></p>
-             </div>
           )}
         </div>
 
@@ -106,7 +108,7 @@ export default function AnomalyDetector() {
              <AlertTitle className="flex items-center gap-2">
               {result.isAnomalyDetected ? <CircleX className="text-destructive"/> : <CircleCheck className="text-green-500"/>}
                AI Analysis Result
-              </Title>
+              </AlertTitle>
              <AlertDescription>{result.anomalyExplanation}</AlertDescription>
            </Alert>
         )}
